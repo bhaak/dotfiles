@@ -203,7 +203,7 @@ begin
     end
 
     fields = line.split("\x1f", graph ? 11 : 10)
-    graph_prefix = graph ? fields.shift.strip : ''
+    graph_prefix = graph ? fields.shift.strip.tr('*', '•') : ''
     hash, subject, author_date, author_date_raw, author_email, refs,
       committer_date, committer_date_raw, committer_email, parents = fields
     next if hash.nil?
