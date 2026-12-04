@@ -25,7 +25,7 @@ committer_date_mode = false
 author_mode = false
 committer_author_mode = false
 no_pager = false
-all_mode = false
+graph_for_refs = false
 reverse = false
 graph = nil
 git_options = []
@@ -65,8 +65,16 @@ OptionParser.new do |parser|
     git_options << "--grep=#{p}"
   }
   parser.on('-a', '--all', 'Show commits from all refs (implies --graph)') {
-    all_mode = true
+    graph_for_refs = true
     git_options << '--all'
+  }
+  parser.on('--local', 'Show commits from all local branches (implies --graph)') {
+    graph_for_refs = true
+    git_options << '--branches'
+  }
+  parser.on('--remote', 'Show commits from all remote branches (implies --graph)') {
+    graph_for_refs = true
+    git_options << '--remotes'
   }
   parser.on('-g', '--graph', 'Draw a graph of the commit history') {
     graph = true
@@ -102,7 +110,7 @@ OptionParser.new do |parser|
   }
 end.parse!
 
-graph = all_mode && !reverse if graph.nil?
+graph = graph_for_refs && !reverse if graph.nil?
 abort '--graph and --reverse cannot be combined' if graph && reverse
 git_options << '--graph' if graph
 
